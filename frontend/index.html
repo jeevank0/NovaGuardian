@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NovaGuardian</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f5f1e8;
+        --ink: #102820;
+        --brand: #0f766e;
+        --accent: #e76f51;
+        --card: #fffdf8;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at 10% 20%, #fff8e9 0, #f5f1e8 45%, #e9e4d8 100%);
+        min-height: 100vh;
+      }
+
+      .shell {
+        max-width: 860px;
+        margin: 40px auto;
+        padding: 24px;
+      }
+
+      .hero {
+        border-radius: 22px;
+        padding: 24px;
+        background: linear-gradient(135deg, #fffdf8, #f8f5ed);
+        border: 1px solid #dbd4c2;
+        box-shadow: 0 14px 36px rgba(16, 40, 32, 0.08);
+        animation: reveal 480ms ease-out;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 2rem;
+      }
+
+      .sub {
+        margin: 0;
+        color: #39514a;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 180px;
+        border-radius: 14px;
+        border: 1px solid #c8c2b2;
+        padding: 14px;
+        margin-top: 18px;
+        font-size: 1rem;
+        font-family: inherit;
+        resize: vertical;
+      }
+
+      .split-label {
+        margin: 14px 0 6px;
+        font-weight: 700;
+        color: #355049;
+      }
+
+      .upload-row {
+        margin-top: 8px;
+        display: grid;
+        gap: 10px;
+      }
+
+      input[type="file"] {
+        border: 1px dashed #bfb8a4;
+        border-radius: 12px;
+        background: #fffaf0;
+        padding: 12px;
+        font-family: inherit;
+      }
+
+      .action-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      button {
+        margin-top: 14px;
+        border: none;
+        border-radius: 12px;
+        background: var(--brand);
+        color: #fff;
+        padding: 12px 20px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      button:disabled {
+        opacity: 0.7;
+        cursor: not-allowed;
+      }
+
+      .error {
+        margin-top: 12px;
+        color: #8d1b13;
+      }
+
+      .result {
+        margin-top: 18px;
+      }
+
+      .risk-meter {
+        margin-top: 8px;
+      }
+
+      .risk-head {
+        display: flex;
+        justify-content: space-between;
+        font-weight: 700;
+        margin-bottom: 6px;
+      }
+
+      .risk-track {
+        width: 100%;
+        height: 14px;
+        border-radius: 999px;
+        background: #ece4d2;
+        overflow: hidden;
+      }
+
+      .risk-fill {
+        height: 100%;
+        transition: width 260ms ease;
+      }
+
+      .risk-safe {
+        background: #2a9d8f;
+      }
+
+      .risk-medium {
+        background: #e9c46a;
+      }
+
+      .risk-high {
+        background: #f4a261;
+      }
+
+      .risk-critical {
+        background: #e76f51;
+      }
+
+      .signal-list {
+        margin-top: 10px;
+        display: grid;
+        gap: 8px;
+      }
+
+      .signal-card {
+        border: 1px solid #ddd3be;
+        border-radius: 12px;
+        background: #fff9ef;
+        padding: 10px 12px;
+      }
+
+      .signal-title {
+        margin: 0;
+        font-weight: 700;
+      }
+
+      .signal-desc {
+        margin: 4px 0 0;
+        color: #3b4e48;
+      }
+
+      .applications {
+        margin-top: 18px;
+      }
+
+      .apps-list {
+        margin: 10px 0 0;
+        padding-left: 20px;
+      }
+
+      .apps-list li {
+        margin: 6px 0;
+      }
+
+      .pill {
+        display: inline-block;
+        border-radius: 999px;
+        padding: 6px 12px;
+        margin: 4px 6px 0 0;
+        background: #efe9d8;
+      }
+
+      @media (max-width: 640px) {
+        .shell {
+          margin: 20px auto;
+          padding: 14px;
+        }
+
+        h1 {
+          font-size: 1.6rem;
+        }
+      }
+
+      @keyframes reveal {
+        from {
+          transform: translateY(14px);
+          opacity: 0;
+        }
+        to {
+          transform: translateY(0);
+          opacity: 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+
+    <section class="shell applications">
+      <div class="hero">
+        <h2>Where NovaGuardian Can Be Used</h2>
+        <ul class="apps-list">
+          <li>Email scam detection</li>
+          <li>WhatsApp message checking</li>
+          <li>SMS scam detection</li>
+          <li>Screenshot scam detection</li>
+          <li>Social media phishing detection</li>
+        </ul>
+      </div>
+    </section>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script type="text/babel" src="components/result-card.js"></script>
+    <script type="text/babel" src="app.js"></script>
+  </body>
+</html>
